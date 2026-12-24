@@ -1,0 +1,1407 @@
+/*
+=====================================================================
+   WEDDING INVITATION — STYLE.CSS
+   Nadir & Nour
+   Bleu pétrole / Bordeaux / Doré
+=====================================================================
+*/
+
+
+/* ================================================================
+   1. VARIABLES
+   ================================================================ */
+
+:root {
+
+  /* Couleurs */
+
+  --color-ivory: #F7F2E8;
+  --color-white: #FFFFFF;
+
+  /* Palette raffinée : bleu ardoise, rouge rubis et ivoire perlé */
+  --color-navy: #49627D;
+  --color-navy-deep: #263B53;
+
+  --color-bordeaux: #B33D50;
+  --color-bordeaux-deep: #762638;
+
+  /* Remplace le doré jaune par un ton perlé, plus discret */
+  --color-gold: #D8D0C7;
+
+  --color-ink: #263B53;
+  --color-ink-soft: #C8CDD3;
+
+
+  /* Typographies */
+
+  --font-display:
+    'Cormorant Garamond',
+    'Times New Roman',
+    serif;
+
+  --font-script:
+    'Tangerine',
+    cursive;
+
+  --font-caps:
+    'Cormorant SC',
+    'Cormorant Garamond',
+    serif;
+
+
+  /* Espacements */
+
+  --gap-section: clamp(64px, 14vw, 110px);
+  --gap-inner: clamp(20px, 5vw, 32px);
+
+  --content-width: 480px;
+
+
+  /* Animations */
+
+  --ease-elegant:
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ================================================================
+   2. RESET & BASE
+   ================================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+
+  background: var(--color-navy);
+
+  color: var(--color-ivory);
+
+  font-family: var(--font-display);
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+body.welcome-active {
+
+  overflow: hidden;
+
+  height: 100vh;
+}
+
+
+img {
+
+  max-width: 100%;
+
+  display: block;
+}
+
+
+a {
+
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+button {
+
+  font-family: inherit;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ================================================================
+   3. WELCOME + ENVELOPPE
+   ================================================================ */
+
+.welcome-screen {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background:
+    radial-gradient(ellipse at 88% 82%, rgba(179, 61, 80, 0.48), transparent 42%),
+    radial-gradient(ellipse at 8% 16%, rgba(73, 98, 125, 0.52), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(118, 38, 56, 0.28), transparent 48%),
+    linear-gradient(135deg, #263B53 0%, #344D68 48%, #762638 100%);
+
+  transition:
+    opacity 1.1s var(--ease-elegant),
+    visibility 1.1s var(--ease-elegant);
+}
+
+
+.welcome-screen.is-closing {
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+
+.welcome-frame {
+
+  width: min(88vw, 360px);
+
+  text-align: center;
+
+  color: var(--color-ivory);
+
+  padding: 32px 16px;
+
+  position: relative;
+}
+
+
+.welcome-frame::before,
+.welcome-frame::after {
+
+  content: '';
+
+  position: absolute;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-color: rgba(216, 208, 199, 0.72);
+
+  pointer-events: none;
+}
+
+
+.welcome-frame::before {
+
+  top: 4px;
+
+  left: 0;
+
+  border-top: 1px solid var(--color-gold);
+
+  border-left: 1px solid var(--color-gold);
+}
+
+
+.welcome-frame::after {
+
+  right: 0;
+
+  bottom: 4px;
+
+  border-right: 1px solid var(--color-gold);
+
+  border-bottom: 1px solid var(--color-gold);
+}
+
+
+.welcome-eyebrow {
+
+  font-family: var(--font-caps);
+
+  letter-spacing: 0.35em;
+
+  text-transform: uppercase;
+
+  font-size: 12px;
+
+  color: var(--color-gold);
+
+  margin-bottom: 10px;
+}
+
+
+.welcome-title {
+
+  font-family: var(--font-script);
+
+  font-size: clamp(56px, 18vw, 84px);
+
+  font-weight: 400;
+
+  color: var(--color-ivory);
+
+  margin-bottom: 36px;
+
+  line-height: 0.9;
+}
+
+
+.welcome-hint {
+
+  margin-top: 30px;
+
+  font-size: 14px;
+
+  letter-spacing: 0.08em;
+
+  color: rgba(247, 242, 232, 0.65);
+
+  font-style: italic;
+
+  animation:
+    pulse-hint 2.6s ease-in-out infinite;
+}
+
+
+@keyframes pulse-hint {
+
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+
+/* ================================================================
+   ENVELOPPE
+   ================================================================ */
+
+.envelope {
+
+  position: relative;
+
+  width: min(72vw, 240px);
+
+  height: min(48vw, 160px);
+
+  margin: 0 auto;
+
+  background: none;
+
+  border: none;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  perspective: 1200px;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.envelope__back {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(145deg, #C45A69 0%, #A9364B 48%, #762638 100%);
+
+  border: 1px solid rgba(216, 208, 199, 0.82);
+
+  box-shadow:
+    0 18px 40px rgba(3, 12, 38, 0.50),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.055),
+    inset 0 0 0 6px rgba(216, 208, 199, 0.22);
+}
+
+
+.envelope__back::after {
+
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.07),
+      transparent 60%
+    );
+
+  clip-path:
+    polygon(
+      0 0,
+      50% 46%,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+}
+
+
+.envelope__letter {
+   
+ 
+
+  position: absolute;
+
+  left: 6%;
+
+  right: 6%;
+
+  bottom: 6%;
+
+  height: 60%;
+  
+
+  background:
+    linear-gradient(135deg, #FFFDF8 0%, #F3EAE0 100%);
+
+  border: 1px solid rgba(179, 61, 80, 0.38);
+  box-shadow: inset 0 0 0 4px rgba(179, 61, 80, 0.055);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transform: translateY(6%);
+
+  transition:
+    transform 1.1s 0.35s var(--ease-elegant);
+
+  z-index: 1;
+}
+
+
+.envelope__monogram {
+
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(34px, 11vw, 43px);
+  letter-spacing: -0.09em;
+  color: var(--color-bordeaux-deep);
+  text-shadow: 0 1px 0 #FFFFFF, 0 2px 5px rgba(118, 38, 56, 0.18);
+  position: relative;
+  line-height: 1;
+}
+
+.envelope__monogram::before,
+.envelope__monogram::after {
+  content: '✦';
+  display: inline-block;
+  color: var(--color-navy);
+  font-family: Georgia, serif;
+  font-size: 10px;
+  vertical-align: 55%;
+  margin: 0 7px;
+  text-shadow: none;
+}
+
+
+.envelope__flap {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 58%;
+
+  background:
+    linear-gradient(135deg,
+      #B33D50 0%, #B33D50 43%,
+      #49627D 57%, #49627D 100%);
+  filter: saturate(1.08);
+
+
+  border: 1px solid rgba(216, 208, 199, 0.72);
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      50% 100%
+    );
+
+  transform-origin: top center;
+
+  transition:
+    transform 1s var(--ease-elegant);
+
+  z-index: 3;
+}
+
+
+.envelope__seal {
+
+  position: absolute;
+
+  top: 34%;
+
+  left: 50%;
+
+  width: 34px;
+
+  height: 34px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 32% 26%,
+      #F08A91 0%,
+      #B83249 42%,
+      #762638 78%,
+      #4D1B2A 100%
+    );
+  border: 1px solid rgba(255, 238, 231, 0.72);
+
+  transform:
+    translate(-50%, -50%);
+
+  box-shadow:
+    0 3px 8px rgba(3, 12, 38, 0.4);
+
+  z-index: 4;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease-elegant);
+}
+
+
+.envelope__seal::after {
+
+  content: '';
+
+  position: absolute;
+
+  inset: 6px;
+
+  border:
+    1px solid rgba(255, 238, 231, 0.72);
+
+  border-radius: 50%;
+}
+
+
+.envelope.is-open .envelope__flap {
+
+  transform: rotateX(-165deg);
+
+  z-index: 0;
+}
+
+
+.envelope.is-open .envelope__seal {
+
+  opacity: 0;
+
+  transform:
+    translate(-50%, -140%)
+    scale(0.6);
+}
+
+
+.envelope.is-open .envelope__letter {
+
+  transform: translateY(-38%);
+}
+
+
+/* ================================================================
+   4. MUSIQUE
+   ================================================================ */
+
+.music-toggle {
+
+  position: fixed;
+
+  right: 18px;
+
+  bottom: 18px;
+
+  z-index: 50;
+
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(198, 161, 91, 0.70);
+
+  background: var(--color-ivory);
+
+  box-shadow:
+    0 6px 16px rgba(3, 12, 38, 0.20);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  cursor: pointer;
+
+  opacity: 0.9;
+
+  transition:
+    opacity 0.6s var(--ease-elegant),
+    transform 0.6s var(--ease-elegant);
+}
+
+
+.music-toggle.is-hidden {
+
+  opacity: 0;
+
+  transform: scale(0.8);
+
+  pointer-events: none;
+}
+
+
+.music-toggle__icon {
+
+  width: 16px;
+
+  height: 16px;
+
+  position: relative;
+}
+
+
+.music-toggle__icon::before {
+
+  content: '\266B';
+
+  font-family: var(--font-display);
+
+  font-size: 18px;
+
+  color: var(--color-navy);
+}
+
+
+.music-toggle.is-muted .music-toggle__icon::before {
+
+  color: var(--color-ink-soft);
+}
+
+
+.music-toggle.is-muted .music-toggle__icon::after {
+
+  content: '';
+
+  position: absolute;
+
+  left: -2px;
+
+  top: 50%;
+
+  width: 24px;
+
+  height: 1px;
+
+  background: var(--color-bordeaux);
+
+  transform: rotate(-40deg);
+}
+
+
+/* ================================================================
+   5. STRUCTURE DE L'INVITATION
+   ================================================================ */
+
+.invitation {
+
+  max-width: var(--content-width);
+
+  margin: 0 auto;
+
+  padding: 0 24px;
+
+  position: relative;
+
+  background: var(--color-navy);
+
+  color: var(--color-ivory);
+
+  overflow: hidden;
+}
+
+
+/*
+   Texture très discrète
+*/
+
+.invitation::before {
+
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+
+    radial-gradient(
+      circle at 4% 18%,
+      rgba(166, 79, 90, 0.18),
+      transparent 15%
+    ),
+
+    radial-gradient(
+      circle at 96% 65%,
+      rgba(166, 79, 90, 0.13),
+      transparent 15%
+    );
+
+  z-index: 0;
+}
+
+
+.invitation > * {
+
+  position: relative;
+
+  z-index: 1;
+}
+
+
+.section {
+
+  padding: var(--gap-section) 0;
+
+  text-align: center;
+
+  border-bottom:
+    1px solid rgba(198, 161, 91, 0.25);
+}
+
+
+.footer {
+
+  border-bottom: none;
+}
+
+
+.eyebrow {
+
+  font-family: var(--font-caps);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.35em;
+
+  font-size: 12px;
+
+  color: var(--color-gold);
+
+  margin-bottom: 14px;
+}
+
+
+.section-title {
+
+  font-size:
+    clamp(24px, 6vw, 30px);
+
+  font-weight: 500;
+
+  color: var(--color-ivory);
+
+  margin-bottom: 18px;
+}
+
+
+.divider {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin: 22px 0;
+}
+
+
+.divider span {
+
+  width: 60px;
+
+  height: 1px;
+
+  background: var(--color-gold);
+
+  position: relative;
+}
+
+
+.divider span::before {
+
+  content: '\2726';
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  background: var(--color-navy);
+
+  padding: 0 8px;
+
+  font-size: 11px;
+
+  color: var(--color-gold);
+}
+
+
+/* ================================================================
+   6. DÉCORATION DES 4 COINS
+   ================================================================ */
+
+.corner {
+
+  position: absolute;
+
+  width: 54px;
+
+  height: 54px;
+
+  z-index: 4;
+
+  pointer-events: none;
+}
+
+
+.corner::before,
+.corner::after {
+
+  content: '';
+
+  position: absolute;
+
+  border-style: solid;
+}
+
+
+.corner::before {
+
+  width: 36px;
+
+  height: 36px;
+
+  border-width: 1px 0 0 1px;
+
+  border-color: var(--color-gold);
+}
+
+
+.corner::after {
+
+  width: 18px;
+
+  height: 18px;
+
+  border-width: 2px 0 0 2px;
+
+  border-color: var(--color-bordeaux);
+}
+
+
+.corner-top-left {
+
+  top: 20px;
+
+  left: 10px;
+}
+
+
+.corner-top-left::before {
+
+  top: 0;
+
+  left: 0;
+}
+
+
+.corner-top-left::after {
+
+  top: 9px;
+
+  left: 9px;
+}
+
+
+.corner-top-right {
+
+  top: 20px;
+
+  right: 10px;
+
+  transform: scaleX(-1);
+}
+
+
+.corner-bottom-left {
+
+  bottom: 20px;
+
+  left: 10px;
+
+  transform: scaleY(-1);
+}
+
+
+.corner-bottom-right {
+
+  right: 10px;
+
+  bottom: 20px;
+
+  transform: scale(-1);
+}
+
+
+/* ================================================================
+   7. INTRODUCTION
+   ================================================================ */
+
+.names {
+
+  font-family: var(--font-script);
+
+  font-size:
+    clamp(52px, 15vw, 72px);
+
+  font-weight: 400;
+
+  color: var(--color-gold);
+
+  line-height: 1.1;
+}
+
+
+.names__amp {
+
+  display: block;
+
+  font-family: var(--font-display);
+
+  font-style: italic;
+
+  font-size: 22px;
+
+  color: var(--color-bordeaux);
+
+  margin: 4px 0;
+}
+
+
+.intro-text {
+
+  font-size: 17px;
+
+  font-style: italic;
+
+  color: rgba(247, 242, 232, 0.78);
+
+  max-width: 320px;
+
+  margin: 0 auto 36px;
+}
+
+
+.ring-photo {
+
+  max-width: 260px;
+
+  margin: 0 auto;
+
+  border:
+    1px solid rgba(198, 161, 91, 0.55);
+
+  padding: 10px;
+
+  background: var(--color-ivory);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.20);
+}
+
+
+.ring-photo img {
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  object-fit: cover;
+}
+
+
+.ring-photo figcaption {
+
+  margin-top: 10px;
+
+  font-family: var(--font-caps);
+
+  letter-spacing: 0.2em;
+
+  font-size: 13px;
+
+  color: var(--color-bordeaux);
+}
+
+
+/* ================================================================
+   8. FAMILLES
+   ================================================================ */
+
+.families {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.family-name {
+
+  font-size: 22px;
+
+  color: var(--color-ivory);
+}
+
+
+.families__amp {
+
+  font-family: var(--font-script);
+
+  font-size: 34px;
+
+  color: var(--color-gold);
+}
+
+
+/* ================================================================
+   9. CALENDRIER
+   ================================================================ */
+
+.calendar {
+
+  width: 190px;
+
+  margin:
+    0 auto 22px;
+
+  background: var(--color-ivory);
+
+  border:
+    1px solid rgba(198, 161, 91, 0.55);
+
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+
+.calendar__header {
+
+  background: var(--color-bordeaux);
+
+  color: var(--color-ivory);
+
+  font-family: var(--font-caps);
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  font-size: 13px;
+
+  padding: 10px 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 6px;
+}
+
+
+.calendar__day {
+
+  position: relative;
+
+  padding: 22px 0 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.calendar__number {
+
+  font-family: var(--font-display);
+
+  font-size: 54px;
+
+  color: var(--color-bordeaux);
+
+  line-height: 1;
+}
+
+
+.calendar__heart {
+
+  position: absolute;
+
+  top: 8px;
+
+  right: 26px;
+
+  color: var(--color-bordeaux);
+
+  font-size: 16px;
+}
+
+
+.calendar__weekday {
+
+  padding-bottom: 16px;
+
+  font-style: italic;
+
+  color: var(--color-ink-soft);
+
+  font-size: 14px;
+}
+
+
+.date-full {
+
+  font-family: var(--font-caps);
+
+  letter-spacing: 0.15em;
+
+  color: var(--color-gold);
+
+  font-size: 16px;
+}
+
+
+/* ================================================================
+   10. LIEU
+   ================================================================ */
+
+.venue-address {
+
+  color: rgba(247, 242, 232, 0.70);
+
+  font-style: italic;
+
+  margin-bottom: 26px;
+}
+
+
+.gps-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px 28px;
+
+  border:
+    1px solid var(--color-gold);
+
+  color: var(--color-gold);
+
+  font-family: var(--font-caps);
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  font-size: 13px;
+
+  transition:
+    background 0.4s var(--ease-elegant),
+    color 0.4s var(--ease-elegant),
+    transform 0.3s ease;
+}
+
+
+.gps-button:hover,
+.gps-button:focus-visible {
+
+  background: var(--color-gold);
+
+  color: var(--color-navy);
+
+  transform: translateY(-2px);
+}
+
+
+.gps-button__icon {
+
+  font-size: 15px;
+}
+
+
+/* ================================================================
+   11. DOUAA
+   ================================================================ */
+
+.douaa-frame {
+
+  position: relative;
+
+  padding: 40px 22px;
+
+  border-top:
+    1px solid var(--color-gold);
+
+  border-bottom:
+    1px solid var(--color-gold);
+}
+
+
+.douaa-frame::before,
+.douaa-frame::after {
+
+  content: '\2727';
+
+  color: var(--color-gold);
+
+  font-size: 14px;
+
+  display: block;
+}
+
+
+.douaa-frame::before {
+
+  margin-bottom: 18px;
+}
+
+
+.douaa-frame::after {
+
+  margin-top: 18px;
+}
+
+
+.douaa-text {
+
+  font-size: 24px;
+
+  color: var(--color-ivory);
+
+  line-height: 1.9;
+
+  direction: rtl;
+}
+
+
+.douaa-translation {
+
+  margin-top: 18px;
+
+  font-style: italic;
+
+  font-size: 15px;
+
+  color: rgba(247, 242, 232, 0.70);
+}
+
+/* ================================================================
+   13. FOOTER
+   ================================================================ */
+
+.footer {
+
+  padding-top: var(--gap-section);
+
+  padding-bottom: 60px;
+}
+
+
+.footer__names {
+
+  font-family: var(--font-script);
+
+  font-size: 44px;
+
+  color: var(--color-gold);
+}
+
+
+.footer__thanks {
+
+  margin-top: 8px;
+
+  font-style: italic;
+
+  color: rgba(247, 242, 232, 0.65);
+
+  font-size: 14px;
+}
+
+
+/* ================================================================
+   14. ANIMATIONS AU SCROLL
+   ================================================================ */
+
+.reveal-item {
+
+  opacity: 0;
+
+  transform: translateY(22px);
+
+  transition:
+    opacity 0.9s var(--ease-elegant),
+    transform 0.9s var(--ease-elegant);
+}
+
+
+.reveal-item.is-visible {
+
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+
+/* ================================================================
+   15. RESPONSIVE
+   ================================================================ */
+
+@media (min-width: 600px) {
+
+  body {
+
+    font-size: 19px;
+  }
+
+
+  .invitation {
+
+    padding:
+      0 32px;
+  }
+
+
+  .ring-photo {
+
+    max-width: 300px;
+  }
+}
+
+
+@media (min-width: 1024px) {
+
+  .welcome-title {
+
+    font-size: 96px;
+  }
+
+
+  .invitation {
+
+    max-width: 560px;
+
+    padding:
+      0 40px;
+  }
+
+
+  .section {
+
+    padding:
+      calc(var(--gap-section) * 1.15) 0;
+  }
+
+
+  .names {
+
+    font-size: 84px;
+  }
+
+
+  body::before {
+
+    content: '';
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+      linear-gradient(
+        180deg,
+        var(--color-navy) 0%,
+        var(--color-navy-deep) 100%
+      );
+  }
+}

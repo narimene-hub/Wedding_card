@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>Mariage de Yanis &amp; Nour</title>
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tangerine:wght@400;700&family=Cormorant+SC:wght@500&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================================= -->
+  <!-- ÉCRAN 1 : WELCOME + ENVELOPPE -->
+  <!-- ============================================= -->
+
+  <div id="welcome-screen" class="welcome-screen">
+
+    <div class="welcome-frame">
+
+      <p class="welcome-eyebrow">
+        Vous êtes invité(e)
+      </p>
+
+      <h1 class="welcome-title">
+        Welcome
+      </h1>
+
+      <!-- Enveloppe 100% CSS -->
+      <button
+        id="envelope"
+        class="envelope"
+        aria-label="Ouvrir l'invitation"
+      >
+        <span class="envelope__back"></span>
+
+        <span class="envelope__letter">
+          <span class="envelope__monogram">
+            Y&nbsp;&amp;&nbsp;N
+          </span>
+        </span>
+
+        <span class="envelope__flap"></span>
+
+        <span class="envelope__seal"></span>
+      </button>
+
+      <p class="welcome-hint">
+        Touchez l'enveloppe pour l'ouvrir
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================= -->
+  <!-- CONTRÔLE MUSIQUE -->
+  <!-- ============================================= -->
+
+  <button
+    id="music-toggle"
+    class="music-toggle is-hidden"
+    aria-label="Couper ou remettre la musique"
+  >
+    <span class="music-toggle__icon"></span>
+  </button>
+
+  <audio
+    id="bg-music"
+    src="asset/musique_extrait.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
+
+  <!-- ============================================= -->
+  <!-- INVITATION -->
+  <!-- ============================================= -->
+
+  <main id="invitation" class="invitation">
+
+    <!-- Décorations des quatre coins -->
+    <span class="corner corner-top-left"></span>
+    <span class="corner corner-top-right"></span>
+    <span class="corner corner-bottom-left"></span>
+    <span class="corner corner-bottom-right"></span>
+
+
+    <!-- ========================================= -->
+    <!-- 1. PRÉSENTATION -->
+    <!-- ========================================= -->
+
+    <section
+      class="section section--intro reveal"
+      id="intro"
+    >
+
+      <p class="eyebrow reveal-item">
+        Le mariage de
+      </p>
+
+      <h2 class="names reveal-item">
+
+        <span data-field="groomName">
+         Yanis
+        </span>
+
+        <span class="names__amp">
+          &amp;
+        </span>
+
+        <span data-field="brideName">
+          Nour
+        </span>
+
+      </h2>
+
+
+      <div
+        class="divider reveal-item"
+        aria-hidden="true"
+      >
+        <span></span>
+      </div>
+
+
+      <p
+        class="intro-text reveal-item"
+        data-field="introText"
+      >
+        Avec la bénédiction de nos familles,<br>
+        nous avons le bonheur de vous convier<br>
+        à la célébration de notre union.
+      </p>
+
+
+      <figure class="ring-photo reveal-item">
+
+        <img
+          src="asset/photo1.jpeg"
+          alt="Photo des alliances"
+          data-field="ringPhoto"
+        >
+
+        <figcaption>
+          04 . 03 . 2027
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- 2. LES DEUX FAMILLES -->
+    <!-- ========================================= -->
+
+    <section
+      class="section section--families reveal"
+      id="familles"
+    >
+
+      <p class="eyebrow reveal-item">
+        Unis par
+      </p>
+
+      <h3 class="section-title reveal-item">
+        Nos deux familles
+      </h3>
+
+
+      <div class="families reveal-item">
+
+        <p
+          class="family-name"
+          data-field="groomFamily"
+        >
+         Bouhenchir
+        </p>
+
+        <span class="families__amp">
+          &amp;
+        </span>
+
+        <p
+          class="family-name"
+          data-field="brideFamily"
+        >
+         Boukadjare
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- 3. DATE -->
+    <!-- ========================================= -->
+
+    <section
+      class="section section--date reveal"
+      id="date"
+    >
+
+      <p class="eyebrow reveal-item">
+        La date
+      </p>
+
+      <h3 class="section-title reveal-item">
+        Réservez la date
+      </h3>
+
+
+      <div
+        class="calendar reveal-item"
+        aria-hidden="true"
+      >
+
+        <div class="calendar__header">
+
+          <span data-field="calendarMonth">
+            Mars
+          </span>
+
+          <span data-field="calendarYear">
+            2027
+          </span>
+
+        </div>
+
+
+        <div class="calendar__day">
+
+          <span
+            class="calendar__number"
+            data-field="calendarDay"
+          >
+            04
+          </span>
+
+          <span class="calendar__heart">
+            &#10084;
+          </span>
+
+        </div>
+
+
+        <div
+          class="calendar__weekday"
+          data-field="calendarWeekday"
+        >
+          Jeudi
+        </div>
+
+      </div>
+
+
+      <p
+        class="date-full reveal-item"
+        data-field="dateFull"
+      >
+        04 Mars 2027 a 20h
+      </p>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- 4. LIEU -->
+    <!-- ========================================= -->
+
+    <section
+      class="section section--location reveal"
+      id="lieu"
+    >
+
+      <p class="eyebrow reveal-item">
+        Le lieu
+      </p>
+
+      <h3
+        class="section-title reveal-item"
+        data-field="venueName"
+      >
+        Salle des fêtes Zenith
+      </h3>
+
+      <p
+        class="venue-address reveal-item"
+        data-field="venueAddress"
+      >
+        Oran, Algérie
+      </p>
+
+
+      <a
+        href="M9JV+738 Zenith Hotel Oran, W33, Oran"
+        id="gps-button"
+        class="gps-button reveal-item"
+        target="_blank"
+        rel="noopener"
+      >
+
+        <span class="gps-button__icon">
+          &#128205;
+        </span>
+
+        <span>
+          Voir l'itinéraire
+        </span>
+
+      </a>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- 5. DOUAA -->
+    <!-- ========================================= -->
+
+    <section
+      class="section section--douaa reveal"
+      id="douaa"
+    >
+
+      <div class="douaa-frame reveal-item">
+
+        <p
+          class="douaa-text"
+          data-field="douaaText"
+        >
+          اللهم بارك لهما وبارك عليهما واجمع بينهما في خير
+        </p>
+
+        <p
+          class="douaa-translation"
+          data-field="douaaTranslation"
+        >
+          « Ô Allah, bénis-les, accorde-leur Ta bénédiction et
+          unis-les dans le bien. »
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer class="footer reveal">
+
+      <p class="footer__names reveal-item">
+        Yanis &amp; Nour
+      </p>
+
+      <p class="footer__thanks reveal-item">
+        Avec amour, à très bientôt.
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
